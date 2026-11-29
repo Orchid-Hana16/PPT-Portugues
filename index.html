@@ -78,10 +78,10 @@ transition:transform .7s var(--e),opacity .5s,filter .5s;animation:drop 1.1s var
 /* overlay + open book */
 #ov{position:fixed;inset:0;z-index:60;background:rgb(6 4 3/.84);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);opacity:0;visibility:hidden;transition:opacity .6s var(--e),visibility 0s .6s;--H:540px}
 #ov.on{opacity:1;visibility:visible;transition:opacity .6s var(--e)}
-.scene{height:100%;display:grid;place-items:center;perspective:2600px;padding:2rem .5rem 3.8rem}
+.scene{height:100%;display:grid;place-items:center;perspective:2600px;padding:3rem .5rem 4.6rem}
 .fly{position:relative;transform-style:preserve-3d}
-.book{position:relative;width:calc(var(--H)*var(--A,.84)*2);height:var(--H);transform-style:preserve-3d;transition:transform 1s var(--e);font-size:calc(var(--H)/30);color:#2a1f14}
-.book.sg{width:calc(var(--H)*var(--A,.72))}
+.book{position:relative;width:calc(var(--H)*1.44);height:var(--H);transform-style:preserve-3d;transition:transform 1s var(--e);font-size:calc(var(--H)/40);color:#2a1f14}
+.book.sg{width:calc(var(--H)*.72)}
 .book[data-f="0"]{transform:translateX(-25%)}
 .book.end{transform:translateX(25%)}
 .book.sg[data-f="0"],.book.sg.end{transform:none}
@@ -93,33 +93,21 @@ transition:transform .7s var(--e),opacity .5s,filter .5s;animation:drop 1.1s var
 .face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .face.f{background:linear-gradient(90deg,rgb(0 0 0/.22),transparent 7%),var(--paper);border-radius:0 3px 3px 0;box-shadow:inset -3px 0 0 rgb(0 0 0/.05)}
 .face.b{transform:rotateY(180deg);background:linear-gradient(270deg,rgb(0 0 0/.22),transparent 7%),var(--paper);border-radius:3px 0 0 3px}
-.face.cov{background:linear-gradient(90deg,rgb(0 0 0/.4),rgb(255 255 255/.12) 3%,transparent 8%),var(--c);color:var(--ink);padding:11% 10%;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;box-shadow:0 0 0 1px rgb(0 0 0/.3)}
-.cov::before{content:"";position:absolute;inset:4.5%;border:1px solid rgb(255 200 120/.55);pointer-events:none}
-.cov::after{content:"";position:absolute;inset:6%;border:1px solid rgb(255 200 120/.25);pointer-events:none}
-.cov .n{font-family:var(--fd);font-size:2.2em;color:rgb(255 200 120/.95);line-height:1}
-.cov .mid{display:flex;flex-direction:column;align-items:center;gap:.8em;max-width:100%}
-.cov .mid i{display:block;width:3.2em;height:1px;background:rgb(255 200 120/.8)}
-.cov h2{font-family:var(--fd);font-weight:300;font-size:2.6em;line-height:1.08;letter-spacing:-.01em}
-.cov p{font-size:.9em;letter-spacing:.22em;color:rgb(243 233 216/.8)}
-.pg{height:100%;padding:6.5% 8% 6%;display:flex;flex-direction:column;gap:.8em;overflow:auto;scrollbar-width:thin}
-.pg .tg{font-size:.72em;letter-spacing:.1em;text-align:center;color:rgb(42 31 20/.6);border-bottom:1px solid rgb(42 31 20/.2);padding-bottom:.5em}
-.pg h3{font-family:var(--fd);font-weight:400;font-size:2.1em;line-height:1.05;letter-spacing:-.015em;text-align:center;margin:.1em 0 .1em}
-.pg .dt{align-self:center;font-family:var(--fd);font-size:1.1em;letter-spacing:.08em;color:#8a5a14;border-block:1px solid rgb(138 90 20/.5);padding:.1em 1em}
-.pg p{font-family:Georgia,serif;font-size:1em;line-height:1.5}
-.pg.bl{justify-content:center;gap:1em}
-.pg.bl p{font-size:1.15em;border-left:.2em solid #b8741f;padding:.25em 0 .25em .8em;background:linear-gradient(90deg,rgb(184 116 31/.08),transparent)}
-.pg.hx p.ds{text-align:center;font-size:.92em;line-height:1.42}
-.pg.hx .rel{font-family:Georgia,serif;font-size:.88em;line-height:1.45;border:1px solid rgb(42 31 20/.25);border-left:.25em solid #b8741f;padding:.55em .8em;background:rgb(255 255 255/.35)}
-.pg.hx .rel b{display:block;font-family:var(--ft);font-weight:500;font-size:.78em;letter-spacing:.1em;color:#8a5a14;margin-bottom:.2em}
-.pg .ph{border:1px dashed rgb(42 31 20/.4);padding:.9em;font-size:.9em;color:rgb(42 31 20/.6);border-radius:2px;text-align:center}
-.pg figure{flex:1 1 0;min-height:9em;display:flex;flex-direction:column;margin:0}
-.pg figure img{flex:1;min-height:0;width:100%;object-fit:cover;border-radius:2px;box-shadow:0 .3em .8em rgb(0 0 0/.25);filter:sepia(.12)}
-.pg figure .ph{flex:1;display:grid;place-items:center}
-.pg figcaption{font-size:.62em;color:rgb(42 31 20/.7);margin-top:.35em;text-align:center}
-.pg .nm{margin-top:auto;font-size:.75em;color:rgb(42 31 20/.6);text-align:center;font-variant-numeric:tabular-nums}
+.face.cov{background:linear-gradient(90deg,rgb(0 0 0/.4),rgb(255 255 255/.12) 3%,transparent 8%),var(--c);color:var(--ink);padding:12% 10%;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 0 0 1px rgb(0 0 0/.3)}
+.cov::before{content:"";position:absolute;inset:5%;border:1px solid rgb(255 200 120/.55);pointer-events:none}
+.cov .n{font-family:var(--fd);font-size:2.2em;color:rgb(255 200 120/.95)}
+.cov h2{font-family:var(--fd);font-weight:300;font-size:2.6em;line-height:1;letter-spacing:-.02em}
+.cov p{font-size:.95em;letter-spacing:.1em;color:rgb(243 233 216/.75)}
+.pg{height:100%;padding:8% 9% 9%;display:flex;flex-direction:column;gap:.9em;overflow:auto;scrollbar-width:thin}
+.pg .tg{font-size:.8em;letter-spacing:.1em;color:rgb(42 31 20/.6);border-bottom:1px solid rgb(42 31 20/.2);padding-bottom:.6em}
+.pg h3{font-family:var(--fd);font-weight:400;font-size:2em;line-height:1.05;letter-spacing:-.015em}
+.pg p{font-family:Georgia,serif;font-size:1.05em;line-height:1.6}
+.pg .ph{border:1px dashed rgb(42 31 20/.4);padding:.9em;font-size:.9em;color:rgb(42 31 20/.6);border-radius:2px}
+.pg figure img{width:100%;max-height:16em;object-fit:cover;border-radius:2px}
+.pg figcaption{font-size:.8em;color:rgb(42 31 20/.65);margin-top:.4em}
+.pg .nm{margin-top:auto;font-size:.85em;color:rgb(42 31 20/.6);text-align:center;font-variant-numeric:tabular-nums}
 .pg.fp{justify-content:center;text-align:center;align-items:center}
 .pg.fp h3{font-size:2.8em}
-.pg.fp p{font-size:1.1em}
 .ctl{position:absolute;z-index:3;color:var(--ink)}
 .ctl.x{top:1rem;right:var(--edge);padding:.55rem 1.1rem;border:1px solid var(--rule);border-radius:99px;font-size:.875rem;background:rgb(243 233 216/.06)}
 .ctl.x:hover{border-color:var(--acc);color:var(--acc)}
@@ -232,20 +220,16 @@ function pageHTML(p, i, t, ti) {
   const n = pad(i + 1);
   const tag = `<div class="tg">Tópico ${pad(ti + 1)} · ${esc(tt(t, ti))}</div>`;
   if (p.fp) return `<div class="pg fp">${tag}<h3 style="font-size:${fz(tt(t, ti), 1.7, 2.2, 2.8)}em">${esc(tt(t, ti))}</h3>${t.subtitulo ? `<p>${esc(t.subtitulo)}</p>` : '<p class="ph">[Subtítulo a preencher]</p>'}<p class="lb" style="color:rgb(42 31 20/.6)">${esc(B.site.nome)}</p><div class="nm">${n} / ${pad(total)}</div></div>`;
-  const hx = !!(p.data || p.relacao);
-  const tx = (p.texto && p.texto.length) ? p.texto.map(x => `<p${hx ? ' class="ds"' : ''}>${esc(x)}</p>`).join('') : '<p class="ph">[Texto a preencher em dados.js]</p>';
-  const cap = p.imagem ? [p.imagem.legenda, p.imagem.credito].filter(Boolean).join(' · ') : '';
-  const im = p.imagem ? `<figure>${p.imagem.src ? `<img src="${esc(p.imagem.src)}" alt="${esc(p.imagem.legenda || p.titulo)}" onerror="this.outerHTML='<div class=ph>[Imagem a preencher]</div>'">` : '<div class="ph">[Imagem a preencher]</div>'}${cap ? `<figcaption>${esc(cap)}</figcaption>` : ''}</figure>` : '';
-  const dt = p.data ? `<div class="dt">${esc(p.data)}</div>` : '';
-  const rel = p.relacao ? `<div class="rel"><b>E RUBEM BRAGA?</b>${esc(p.relacao)}</div>` : '';
-  return `<div class="pg${hx ? ' hx' : ''}${p.bloco && !hx ? ' bl' : ''}">${hx ? '' : tag}<h3>${p.titulo ? esc(p.titulo) : '[Título da página a preencher]'}</h3>${dt}${hx ? im + tx + rel : tx + im}<div class="nm">${n} / ${pad(total)}</div></div>`;
+  const tx = (p.texto && p.texto.length) ? p.texto.map(x => `<p>${esc(x)}</p>`).join('') : '<p class="ph">[Texto a preencher em dados.js]</p>';
+  const im = p.imagem ? `<figure>${p.imagem.src ? `<img src="${esc(p.imagem.src)}" alt="${esc(p.imagem.legenda)}">` : '<div class="ph">[Imagem a preencher]</div>'}${p.imagem.legenda ? `<figcaption>${esc(p.imagem.legenda)}</figcaption>` : ''}</figure>` : '';
+  return `<div class="pg">${tag}<h3>${p.titulo ? esc(p.titulo) : '[Título da página a preencher]'}</h3>${tx}${im}<div class="nm">${n} / ${pad(total)}</div></div>`;
 }
 function build(t, ti) {
   single = innerWidth < 600;
-  const A = single ? .72 : .84, H = single ? Math.min(innerHeight - 120, innerWidth * .96 / A) : Math.min(innerHeight - 112, innerWidth * .97 / (2 * A));
-  ov.style.setProperty('--H', H + 'px'); ov.style.setProperty('--A', A);
+  const H = single ? Math.min(innerHeight * .8, innerHeight - 150, innerWidth * .94 / .72) : Math.min(innerHeight * .86, innerHeight - 140, innerWidth * .96 / 1.44);
+  ov.style.setProperty('--H', H + 'px');
   const pg = [{ fp: 1 }, ...t.paginas]; total = pg.length;
-  const cover = `<div class="face f cov" style="--c:${esc(t.cor)}"><span class="n">${pad(ti + 1)}</span><div class="mid"><i></i><h2 style="font-size:${fz(tt(t, ti), 1.55, 2, 2.6)}em">${esc(tt(t, ti))}</h2><i></i></div><p>${esc(B.site.nome.toUpperCase())}</p></div>`;
+  const cover = `<div class="face f cov" style="--c:${esc(t.cor)}"><span class="n">${pad(ti + 1)}</span><div><h2 style="font-size:${fz(tt(t, ti), 1.55, 2, 2.6)}em">${esc(tt(t, ti))}</h2><p style="margin-top:1em">${esc(B.site.nome.toUpperCase())}</p></div></div>`;
   let sh = [];
   if (single) { sh = [[null, null], ...pg.map((p, i) => [p, null])]; }
   else { sh = [[null, 0]]; for (let j = 1; 2 * j - 1 < total; j++) sh.push([2 * j - 1, 2 * j < total ? 2 * j : null]); }
@@ -257,7 +241,6 @@ function build(t, ti) {
     const back = (s[1] == null || single) ? '<div class="face b"></div>' : `<div class="face b">${R(s[1])}</div>`;
     return `<div class="leaf" style="z-index:${S - k}">${front}${back}</div>`;
   }).join('');
-  book.querySelectorAll('.pg').forEach(pg => { let z = 1; pg.style.fontSize = '1em'; while (pg.scrollHeight > pg.clientHeight + 1 && z > .5) { z -= .04; pg.style.fontSize = z.toFixed(2) + 'em'; } });
   leaves = [...book.children]; f = 0; book.dataset.f = 0; book.classList.remove('end'); ui();
 }
 function ui() {
@@ -382,15 +365,11 @@ async function start() {
   const coverTex = (t, i) => mk(512, 780, (x, w, h) => {
     x.fillStyle = t.cor; x.fillRect(0, 0, w, h);
     const g = x.createLinearGradient(0, 0, w, 0); g.addColorStop(0, 'rgba(0,0,0,.45)'); g.addColorStop(.06, 'rgba(255,255,255,.1)'); g.addColorStop(.12, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h);
-    x.strokeStyle = 'rgba(255,200,120,.6)'; x.lineWidth = 2; x.strokeRect(34, 34, w - 68, h - 68); x.strokeStyle = 'rgba(255,200,120,.25)'; x.strokeRect(46, 46, w - 92, h - 92);
-    x.textAlign = 'center'; x.textBaseline = 'middle';
-    x.fillStyle = 'rgba(255,200,120,.95)'; x.font = `64px ${F}`; x.fillText(pad(i + 1), w / 2, 140);
-    const orn = y => { x.fillStyle = 'rgba(255,200,120,.8)'; x.fillRect(w / 2 - 44, y, 88, 2); };
-    const txt = name(t, i); let sz, ln;
-    for (sz = 66; sz >= 28; sz -= 4) { x.font = `${sz}px ${F}`; ln = []; let c = ''; txt.split(' ').forEach(wd => { const n = c ? c + ' ' + wd : wd; if (x.measureText(n).width > 360 && c) { ln.push(c); c = wd; } else c = n; }); ln.push(c); if (ln.length * sz * 1.15 <= 320) break; }
-    const th = ln.length * sz * 1.15, y0 = h / 2 + 10 - th / 2;
-    orn(y0 - 28); x.fillStyle = '#f3e9d8'; ln.forEach((l, k) => x.fillText(l, w / 2, y0 + (k + .5) * sz * 1.15)); orn(y0 + th + 26);
-    x.font = `24px ${F}`; x.fillStyle = 'rgba(243,233,216,.8)'; x.fillText(B.site.nome.toUpperCase().split('').join(' '), w / 2, h - 112);
+    x.strokeStyle = 'rgba(255,200,120,.6)'; x.lineWidth = 2; x.strokeRect(36, 36, w - 72, h - 72);
+    x.fillStyle = 'rgba(255,200,120,.95)'; x.font = `64px ${F}`; x.textAlign = 'left'; x.fillText(pad(i + 1), 66, 130);
+    x.fillStyle = '#f3e9d8'; x.font = `56px ${F}`; const ln = []; let cur = ''; name(t, i).split(' ').forEach(wd => { const n = cur ? cur + ' ' + wd : wd; if (x.measureText(n).width > 380 && cur) { ln.push(cur); cur = wd; } else cur = n; }); ln.push(cur);
+    ln.forEach((l, k) => x.fillText(l, 66, h - 130 - (ln.length - 1 - k) * 64));
+    x.font = `22px ${F}`; x.fillStyle = 'rgba(243,233,216,.7)'; x.fillText(B.site.nome.toUpperCase(), 66, h - 70);
   });
 
   const books = [], hits = [];
