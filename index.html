@@ -112,11 +112,15 @@ transition:transform .7s var(--e),opacity .5s,filter .5s;animation:drop 1.1s var
 .pg.hx .rel{font-family:Georgia,serif;font-size:.88em;line-height:1.45;border:1px solid rgb(42 31 20/.25);border-left:.25em solid #b8741f;padding:.55em .8em;background:rgb(255 255 255/.35)}
 .pg.hx .rel b{display:block;font-family:var(--ft);font-weight:500;font-size:.78em;letter-spacing:.1em;color:#8a5a14;margin-bottom:.2em}
 .pg .ph{border:1px dashed rgb(42 31 20/.4);padding:.9em;font-size:.9em;color:rgb(42 31 20/.6);border-radius:2px;text-align:center}
-.pg figure{flex:1 1 0;min-height:9em;display:flex;flex-direction:column;margin:0}
-.pg figure img{flex:1;min-height:0;width:100%;object-fit:cover;border-radius:2px;box-shadow:0 .3em .8em rgb(0 0 0/.25);filter:sepia(.12)}
+.pg figure{flex:1 1 0;min-height:11em;display:flex;flex-direction:column;margin:0}
+.pg figure img{flex:1;min-height:0;width:100%;object-fit:contain;border-radius:2px}
 .pg figure .ph{flex:1;display:grid;place-items:center}
 .pg figcaption{font-size:.62em;color:rgb(42 31 20/.7);margin-top:.35em;text-align:center}
-.pg .nm{margin-top:auto;font-size:.75em;color:rgb(42 31 20/.6);text-align:center;font-variant-numeric:tabular-nums}
+.pg .nm{margin-top:auto;font-size:.75em;color:rgb(42 31 20/.6);display:flex;justify-content:center;align-items:center;position:relative;min-height:2.6em;font-variant-numeric:tabular-nums}
+.pg .ic{position:absolute;right:0;bottom:0;width:2.6em;height:2.6em;fill:none;stroke:#8a5a14;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+.pg.hx.nofig{justify-content:center;gap:1.1em}
+.pg.hx.nofig p.ds{font-size:1.2em}
+.pg.hx.nofig .rel{font-size:1em}
 .pg.fp{justify-content:center;text-align:center;align-items:center}
 .pg.fp h3{font-size:2.8em}
 .pg.fp p{font-size:1.1em}
@@ -228,6 +232,32 @@ hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect
 const ov = $('#ov'), book = $('#book'), fly = $('#fly');
 let cur = null, f = 0, S = 0, max = 0, busy = false, single = false, spine = null, leaves = [], total = 0, zt = [];
 
+const IC = {
+  relogio: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+  calendario: '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/>',
+  jornal: '<rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M7.5 8h9M7.5 12h4M7.5 15.5h4M14 12h2.5v3.5H14z"/>',
+  pena: '<path d="M20 4c-7 0-12 4.5-12 11l-1.5 4.5L11 18c6 0 9-5.5 9-14z"/><path d="M7 20l7-8"/>',
+  livro: '<path d="M12 6.5C10 5 7 4.6 4 5v13c3-.4 6 0 8 1.5 2-1.5 5-1.9 8-1.5V5c-3-.4-6 0-8 1.5z"/><path d="M12 6.5v13"/>',
+  folha: '<path d="M6 3.5h8l4.5 4.5v12.5H6z"/><path d="M14 3.5V8h4.5M9 12h6M9 15.5h6"/>',
+  manuscrito: '<path d="M6 3.5h12v17H6z"/><path d="M9 8c1-1 2 1 3 0s2 1 3 0M9 12c1-1 2 1 3 0s2 1 3 0M9 16c1-1 2 1 3 0"/>',
+  lupa: '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>',
+  lupalivro: '<path d="M3 6.5c2.5-.5 4.5 0 6 1.2V19c-1.5-1.2-3.5-1.7-6-1.2z"/><circle cx="15" cy="10" r="4.5"/><path d="M18.3 13.3l3.2 3.2"/>',
+  onda: '<path d="M3 9c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 14c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 19c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>',
+  lapis: '<path d="M4 20l1-4.5L16.5 4a2 2 0 0 1 3 0l.5.5a2 2 0 0 1 0 3L8.5 19z"/><path d="M14.5 6l3.5 3.5"/>',
+  balao: '<path d="M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/>',
+  cadeado: '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2.5"/>',
+  bussola: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+  maquina: '<path d="M7 9V4h10v5"/><rect x="3.5" y="9" width="17" height="9" rx="2"/><path d="M7 13h.01M10 13h.01M13 13h.01M16 13h.01M8 16h8"/>',
+  megafone: '<path d="M4 10v4h3l8 4V6L7 10z"/><path d="M18 9.5a3.5 3.5 0 0 1 0 5M7 14l1.5 5h2.5L10 15.5"/>',
+  olho: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+  arvore: '<path d="M12 21v-6"/><path d="M12 15c-4 0-6.5-2.5-6.5-5.5S8 4 12 3c4 1 6.5 3.5 6.5 6.5S16 15 12 15z"/><path d="M12 12l3-3"/>',
+  pessoa: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/>',
+  pin: '<path d="M12 21s6.5-5.7 6.5-11a6.5 6.5 0 0 0-13 0c0 5.3 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.3"/>'
+};
+/* fotos: se o nome não tiver extensão (ex.: "B01"), testa .jpg, .jpeg, .png e .webp */
+const EXT = ['.jpg', '.jpeg', '.png', '.webp', '.JPG', '.JPEG', '.PNG'];
+const cands = b => /\.\w{2,4}$/.test(b) ? [b] : EXT.map(e => b + e);
+window.__imgNext = el => { const l = cands(el.dataset.b), k = +el.dataset.k + 1; if (k < l.length) { el.dataset.k = k; el.src = l[k]; } else el.outerHTML = '<div class="ph">[Imagem a preencher]</div>'; };
 function pageHTML(p, i, t, ti) {
   const n = pad(i + 1);
   const tag = `<div class="tg">Tópico ${pad(ti + 1)} · ${esc(tt(t, ti))}</div>`;
@@ -235,10 +265,12 @@ function pageHTML(p, i, t, ti) {
   const hx = !!(p.data || p.relacao);
   const tx = (p.texto && p.texto.length) ? p.texto.map(x => `<p${hx ? ' class="ds"' : ''}>${esc(x)}</p>`).join('') : '<p class="ph">[Texto a preencher em dados.js]</p>';
   const cap = p.imagem ? [p.imagem.legenda, p.imagem.credito].filter(Boolean).join(' · ') : '';
-  const im = p.imagem ? `<figure>${p.imagem.src ? `<img src="${esc(p.imagem.src)}" alt="${esc(p.imagem.legenda || p.titulo)}" onerror="this.outerHTML='<div class=ph>[Imagem a preencher]</div>'">` : '<div class="ph">[Imagem a preencher]</div>'}${cap ? `<figcaption>${esc(cap)}</figcaption>` : ''}</figure>` : '';
+  const im = p.imagem ? `<figure>${p.imagem.src ? `<img src="${esc(cands(p.imagem.src)[0])}" data-b="${esc(p.imagem.src)}" data-k="0" alt="${esc(p.imagem.legenda || p.titulo)}" onerror="__imgNext(this)">` : '<div class="ph">[Imagem a preencher]</div>'}${cap ? `<figcaption>${esc(cap)}</figcaption>` : ''}</figure>` : '';
   const dt = p.data ? `<div class="dt">${esc(p.data)}</div>` : '';
   const rel = p.relacao ? `<div class="rel"><b>E RUBEM BRAGA?</b>${esc(p.relacao)}</div>` : '';
-  return `<div class="pg${hx ? ' hx' : ''}${p.bloco && !hx ? ' bl' : ''}">${hx ? '' : tag}<h3>${p.titulo ? esc(p.titulo) : '[Título da página a preencher]'}</h3>${dt}${hx ? im + tx + rel : tx + im}<div class="nm">${n} / ${pad(total)}</div></div>`;
+  const ic = p.icone && IC[p.icone] ? `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[p.icone]}</svg>` : '';
+  const first = hx || (p.bloco && p.imagem);
+  return `<div class="pg${hx ? ' hx' : ''}${hx && !p.imagem ? ' nofig' : ''}${p.bloco && !hx ? ' bl' : ''}">${hx ? '' : tag}<h3>${p.titulo ? esc(p.titulo) : '[Título da página a preencher]'}</h3>${dt}${first ? im + tx + rel : tx + im}<div class="nm">${ic}<span>${n} / ${pad(total)}</span></div></div>`;
 }
 function build(t, ti) {
   single = innerWidth < 600;
