@@ -213,7 +213,7 @@
           "Rio, janeiro, 1958." ],
           bloco: false,
           imagem: null } ] },
-      { titulo: "Da obra (P.e.n.t.e)", subtitulo: "Neste livro, aplicamos os cinco elementos da narrativa à crônica. P.E.N.T.E. significa Personagem, Espaço, Narrador, Tempo e Enredo.", cor: "#3f6a73", paginas: [
+      { titulo: "Da obra", subtitulo: "Neste livro, aplicamos os cinco elementos da narrativa à crônica. P.E.N.T.E. significa Personagem, Espaço, Narrador, Tempo e Enredo.", cor: "#3f6a73", paginas: [
         { titulo: "Personagens",
           texto: [
           "Copacabana é a figura central, tratada como uma pessoa.",
