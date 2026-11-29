@@ -99,7 +99,7 @@
           "8. Então quem especulará sobre o metro quadrado de teu terreno? Pois na verdade não haverá terreno algum.",
           "9. Ai daqueles que dormem em leitos de pau-marfim nas câmaras refrigeradas e desprezam o vento e o ar do Senhor, e não obedecem à lei do verão.",
           "10. Ai daqueles que passam em seus cadilaques buzinando alto, pois não terão tanta pressa quando virem pela frente a hora da provação." ] },
-        { titulo: "" "", imagem: null, texto: [
+        { titulo: " ", imagem: null, texto: [
           "11. Tuas donzelas se estendem na areia e passam no corpo óleos odoríferos para tostar a tez, e teus mancebos fazem das lambretas instrumentos de concupiscência.",
           "12. Uivai, mancebos, e clamai, mocinhas, e rebolai-vos na cinza, porque já se cumpriram vossos dias, e eu vos quebrantarei.",
           "13. Ai de ti, Copacabana, porque os badejos e as garoupas estarão nos poços de teus elevadores, e os meninos do morro, quando for chegado o tempo das tainhas, jogarão tarrafas no Canal do Cantagalo; ou lançarão suas linhas dos altos do Babilônia." ] },
