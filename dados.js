@@ -122,10 +122,6 @@
           "• Copacabana é a figura central, tratada como uma pessoa.",
           "• O narrador representa uma voz que anuncia a destruição.",
           "• Moradores, comerciantes e outros grupos aparecem como alvos das críticas." ] },
-        { titulo: "Espaço", imagem: null, texto: [
-          "• A narrativa acontece em Copacabana, no Rio de Janeiro.",
-          "• Aparecem lugares como Leme, Arpoador, Posto Cinco e Forte de Copacabana.",
-          "• O mar e as construções são fundamentais para o cenário." ] },
         { titulo: "Narrador", imagem: null, texto: [
           "• Predomina a primeira pessoa.",
           "• O narrador fala diretamente com Copacabana.",
@@ -134,6 +130,10 @@
           "• A crônica foi escrita em 1958.",
           "• A narrativa apresenta uma catástrofe futura e imaginária.",
           "• O passado aparece por meio de referências a acontecimentos e lugares conhecidos." ] },
+         { titulo: "Espaço", imagem: null, texto: [
+          "• A narrativa acontece em Copacabana, no Rio de Janeiro.",
+          "• Aparecem lugares como Leme, Arpoador, Posto Cinco e Forte de Copacabana.",
+          "• O mar e as construções são fundamentais para o cenário." ] },
         { titulo: "Desenvolvimento da narrativa", imagem: null, texto: [
           "• Início: o narrador anuncia sinais de destruição.",
           "• Desenvolvimento: apresenta os excessos do bairro e as ameaças do mar.",
