@@ -117,7 +117,7 @@
           "21. Assim qual escuro alfanje a nadadeira dos imensos cações passará ao lado de tuas antenas de televisão; porém muitos peixes morrerão por se banharem no uísque falsificado de teus bares.",
           "22. Pinta-te qual mulher pública e coloca todas as tuas joias, e aviva o verniz de tuas unhas e canta a tua última canção pecaminosa, pois em verdade é tarde para a prece; e que estremeça o teu corpo fino e cheio de máculas, desde o Edifício Olinda até a sede dos Marimbás porque eis que sobre ele vai a minha fúria, e o destruirá. Canta a tua última canção, Copacabana!",
           "Rio, janeiro, 1958." ] } ] },
-      { titulo: "Da obra ", cor: "#3f6a73", paginas: [
+      { titulo: "Da obra ", subtitulo: " ", cor: "#3f6a73", paginas: [
         { titulo: "Personagens", imagem: null, texto: [
           "• Copacabana é a figura central, tratada como uma pessoa.",
           "• O narrador representa uma voz que anuncia a destruição.",
