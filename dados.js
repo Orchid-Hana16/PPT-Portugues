@@ -70,7 +70,7 @@
           "Trabalhou também como diplomata.",
           "Ficou conhecido principalmente por suas crônicas." ],
           bloco: true,
-          imagem: null },
+          imagem: { src: "B06.jpg", legenda: "", credito: "" } },
         { titulo: "Uma vida ligada à escrita",
           texto: [
           "Atuou por mais de seis décadas no jornalismo.",
