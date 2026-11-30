@@ -249,7 +249,7 @@
           "Desfecho: prevê a destruição de Copacabana como consequência de seus pecados." ],
           bloco: true,
           imagem: null } ] },
-      { titulo: "Análise das características do autor na crônica", subtitulo: "Aqui, o objetivo é mostrar como as características apresentadas no Livro 3 aparecem especificamente em Ai de ti, Copacabana!.", cor: "#3a5f7d", paginas: [
+      { titulo: "O autor na crônica", subtitulo: "Aqui, o objetivo é mostrar como as características apresentadas no Livro 3 aparecem especificamente em Ai de ti, Copacabana!.", cor: "#3a5f7d", paginas: [
         { titulo: "A crítica por trás das advertências",
           texto: [
           "O autor utiliza ironia para criticar os costumes dos moradores.",
@@ -274,7 +274,7 @@
           "Mostra sua preocupação com os problemas humanos e sociais." ],
           bloco: true,
           imagem: null } ] },
-      { titulo: "Tema narrado na crônica e relação com os temas que o autor retrata", subtitulo: " ", cor: "#2f4a6d", paginas: [
+      { titulo: "Tema narrado na crônica", subtitulo: " ", cor: "#2f4a6d", paginas: [
         { titulo: "A crítica à sociedade de Copacabana",
           texto: [
           "O texto critica a vaidade, o consumismo e a ostentação.",
